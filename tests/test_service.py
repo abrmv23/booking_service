@@ -1,5 +1,6 @@
 from service import BookingError, BookingService
 
+
 def expect_error(action, status_code: int, info: str) -> None:
     try:
         action()
