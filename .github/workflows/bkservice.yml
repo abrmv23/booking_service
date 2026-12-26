@@ -2,3 +2,4 @@ name: bookingService
 
 on:
   push:
+  pull_request:
