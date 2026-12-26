@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 
 import app as service_app
 
+
 @pytest.fixture
 def client() -> TestClient:
     service_app.service = service_app.BookingService(["A", "B"])
