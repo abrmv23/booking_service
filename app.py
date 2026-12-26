@@ -1,6 +1,6 @@
+import json
 import os
 from pathlib import Path
-import json
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse, Response
