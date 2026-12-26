@@ -111,11 +111,12 @@ def test_not_active_after_cancel(client):
 def test_missing_field(client):
     r = client.post("/bookings", json={"id": "b1", "room": "A", "start": 10})
     assert r.status_code == 422
-    assert r.content == b""
+    assert "detail" in r.json()
 
 def test_invalid_json(client):
-    r = client.post("/bookings", info="no json")
+    r = client.post("/bookings", content="no json", headers={"Content-Type": "application/json"})
     assert r.status_code == 422
+    
 
 """3 - check control test"""
 
