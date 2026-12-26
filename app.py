@@ -5,7 +5,7 @@ import json
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse, Response
 
-from service import BookingError, BookingService, Booking
+from service import Booking, BookingError, BookingService
 
 CONFIG_DEFAULT = Path(__file__).parent / "examples" / "config.json"
 
