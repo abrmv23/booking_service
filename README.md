@@ -114,3 +114,6 @@ DELETE /bookings/b1
 Workflow в `.github/workflows/ci.yml` запускается на push и pull_request,
 ставит Python 3.12 и зависимости из `requirements-dev.txt`, затем выполняет
 `python -m pytest -q` и `ruff check .`.
+
+- [Неудачный запуск](https://github.com/abrmv23/booking_service/actions/runs/51980315082/job/160715028480)
+- [Успешный запуск после исправления](https://github.com/abrmv23/booking_service/actions/runs/51983561833/job/160725360457)
