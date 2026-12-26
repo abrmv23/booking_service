@@ -116,3 +116,29 @@ def test_missing_field(client):
 def test_invalid_json(client):
     r = client.post("/bookings", info="no json")
     assert r.status_code == 422
+
+"""3 - check control test"""
+
+def test_control_scenario(client):
+    r1 = post(client, "b1", "A", 10, 12)
+    assert r1.status_code == 201 and r1.json() == {"id": "b1"}
+    assert client.get("/state").json() == {"active_ids": ["b1"]}
+
+    r2 = post(client, "b2", "A", 11, 12)
+    assert r2.status_code == 409 and r2.json() == {"detail": "overlap"}
+    assert client.get("/state").json() == {"active_ids": ["b1"]}
+    assert post(client, "b3", "A", 12, 13).status_code == 201
+    assert post(client, "b4", "B", 10, 12).status_code == 201
+    assert client.get("/state").json() == {"active_ids": ["b1", "b3", "b4"]}
+
+    r3 = client.delete("/bookings/b1")
+    assert r3.status_code == 204 and r3.content == b""
+    assert client.get("/state").json() == {"active_ids": ["b3", "b4"]}
+
+    r4 = post(client, "b1", "A", 10, 12)
+    assert r4.status_code == 409 and r4.json() == {"detail": "duplicate_id"}
+    assert client.get("/state").json() == {"active_ids": ["b3", "b4"]}
+
+    r5 = post(client, "b5", "A", 10, 12)
+    assert r5.status_code == 201
+    assert client.get("/state").json() == {"active_ids": ["b3", "b4", "b5"]}
