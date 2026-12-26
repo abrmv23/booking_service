@@ -1,4 +1,5 @@
 from collections.abc import Iterable
+
 from pydantic import BaseModel, field_validator
 
 ID_CHARS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")
