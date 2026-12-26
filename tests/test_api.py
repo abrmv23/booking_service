@@ -2,7 +2,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app as service_app
-from service import BookingService
 
 @pytest.fixture
 def client() -> TestClient:
